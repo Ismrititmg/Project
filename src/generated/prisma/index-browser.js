@@ -125,8 +125,43 @@ exports.Prisma.StudentsScalarFieldEnum = {
   name: 'name',
   email: 'email',
   rollNo: 'rollNo',
+  departmentId: 'departmentId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.DepartmentScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TeacherScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  departmentId: 'departmentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CourseScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  credit: 'credit',
+  teacherId: 'teacherId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.EnrollmentScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  studentId: 'studentId',
+  courseId: 'courseId',
+  enrollAt: 'enrollAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -141,7 +176,11 @@ exports.Prisma.QueryMode = {
 
 
 exports.Prisma.ModelName = {
-  students: 'students'
+  students: 'students',
+  Department: 'Department',
+  Teacher: 'Teacher',
+  Course: 'Course',
+  Enrollment: 'Enrollment'
 };
 
 /**

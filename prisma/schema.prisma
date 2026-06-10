@@ -16,7 +16,59 @@ model students{
   id Int @id @default(autoincrement())
   name String
   email String @unique
-  rollNo Int
-  createdAt DateTime @default(now())
-  updatedAt DateTime @default(now())
+  //for database column rename use @map
+  rollNo Int @map("roll_no")
+  departmentId Int @map("department_id")//foreign key to department
+  department Department @relation(fields: [departmentId], references: [id])
+  enrollments Enrollment[] //one student may have multiple courses enrollment
+  //table name change
+  @@map("students")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model Department{
+  id Int @id @default(autoincrement())
+  name String @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  students students[]
+  teachers Teacher[]
+  @@map("departments")
+}
+
+model Teacher{
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  departmentId Int @map("department_id")
+  department Department @relation(fields: [departmentId], references: [id])
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  courses Course[]
+  @@map("teachers")
+}
+
+model Course{
+  id Int @id @default(autoincrement())
+  name String @unique
+  credit Float
+  @@map("courses")
+  teacherId Int @map("teacher_id")
+  teacher Teacher @relation(fields: [teacherId], references: [id])
+  enrollment Enrollment[]
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model Enrollment{
+  id Int @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  studentId Int @map("student_id")
+  student students @relation(fields: [studentId], references: [id])
+  courseId Int @map("course_id")
+  course Course @relation(fields: [courseId], references: [id])
+  enrollAt DateTime @default(now()) @map("enroll_at")
+  @@map("enrollments")
 }
